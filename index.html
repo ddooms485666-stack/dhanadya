@@ -1308,19 +1308,21 @@ function launchRzpPopup(rzpKey) {
   rzp.open();
 }
 function daPayNow() {
-  var rzpKey = (S.payCfg && S.payCfg.rzpKey) || "", srv = cleanHttps(S.payCfg && S.payCfg.srv);
+  var rzpKey = (el("rzpKey").value || (S.payCfg && S.payCfg.rzpKey) || "").trim();
+  var srv = cleanHttps(el("srvUrl").value || (S.payCfg && S.payCfg.srv) || "");
   if (!srv) { toast("Pehle Cloudflare Worker https URL save karein"); return; }
-  if (rzpKey.indexOf("rzp_") === 0 && navigator.onLine !== false) {
-    if (window.Razorpay) { launchRzpPopup(rzpKey); return; }
-    var sc = document.createElement("script");
-    sc.src = "https:" + SL + SL + "razorpay.com" + SL + "v1" + SL + "checkout.js";
-    sc.onload = function () { launchRzpPopup(rzpKey); };
-    sc.onerror = daOpenRzpLink;
-    document.head.appendChild(sc);
-    return;
-  }
-  daOpenRzpLink();
-}
+  if (rzpKey.indexOf("rzp_") !== 0) { toast("Pehle rzp_test_ ya rzp_live_ Key ID dalein"); return; }
+  S.payCfg = { rzpKey: rzpKey, srv: srv, link: cleanHttps(el("payUrl").value || "") };
+  saveData();
+  if (window.Razorpay) { launchRzpPopup(rzpKey); return; }
+  toast("Razorpay popup khul raha hai...");
+  var sc = document.createElement("script");
+  sc.src = "https:" + SL + SL + "checkout" + "." + "razorpay.com" + SL + "v1" + SL + "checkout.js";
+  sc.onload = function () { launchRzpPopup(rzpKey); };
+  sc.onerror = function () { toast("Razorpay script block hui — AdBlock band karein"); };
+  document.head.appendChild(sc);
+    }
+  
 function daSaveShop() {
   S.shop = { name: el("shName").value.trim() || "DhanAdya", city: el("shCity").value.trim() || "MP", mob: el("shMob").value.trim(), gst: el("shGst").value.trim(), upi: el("shUpi").value.trim(), logo: S.shop.logo || "" };
   saveData(); daRender(); toast("Shop profile saved");
