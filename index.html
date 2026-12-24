@@ -1290,14 +1290,21 @@ function daOpenRzpLink() {
   pollT = setInterval(function () { checkServerUnlock(true); }, 3000);
 }
 function launchRzpPopup(rzpKey) {
+  var did = devId();
+  var code = selPlan || "1m";
+  var ref = appliedRef() || "";
   var rzp = new window.Razorpay({
     key: rzpKey,
     amount: finalPlanPrice() * 100,
     currency: "INR",
     name: "DhanAdya",
-    description: PLANS[selPlan].label + " Plan",
-    notes: { deviceId: devId(), plan: selPlan, ref: appliedRef() },
-    prefill: { contact: S.shop.mob || "" },
+    description: PLANS[code].label + " (" + did + " | " + code + ")",
+    notes: {
+      deviceId: did,
+      plan: code,
+      ref: ref
+    },
+    prefill: { contact: (S.shop && S.shop.mob) || "" },
     handler: function () {
       toast("Payment verify ho raha hai...");
       clearInterval(pollT);
@@ -1307,6 +1314,7 @@ function launchRzpPopup(rzpKey) {
   });
   rzp.open();
 }
+  
 function daPayNow() {
   var rzpKey = (el("rzpKey").value || (S.payCfg && S.payCfg.rzpKey) || "").trim();
   var srv = cleanHttps(el("srvUrl").value || (S.payCfg && S.payCfg.srv) || "");
