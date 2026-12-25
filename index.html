@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
+  button[onclick*="daTier"] { display: none !important; }
 :root{--bg:#f1f5f9;--card:#fff;--txt:#0f172a;--mut:#64748b;--bdr:#cbd5e1;--acc:#4f46e5;--hdr:#0f172a}
 body.tier-free{--bg:#f1f5f9;--acc:#334155;--hdr:#1e293b}
 body.tier-trial{--bg:#f5f3ff;--acc:#7c3aed;--hdr:#3b0764;--bdr:#ddd6fe}
@@ -1314,7 +1315,17 @@ function launchRzpPopup(rzpKey) {
   });
   rzp.open();
 }
-  
+(function () {
+  var DEF_RZP = "rzp_test_UFVKCEvwe90oTq";
+  var DEF_SRV = "https:" + SL + SL + "dhanadya-api" + "." + "ddooms485666" + "." + "workers" + "." + "dev";
+  if (typeof S !== "undefined") {
+    if (!S.payCfg) S.payCfg = { rzpKey: DEF_RZP, srv: DEF_SRV, link: "" };
+    if (!S.payCfg.rzpKey) S.payCfg.rzpKey = DEF_RZP;
+    if (!S.payCfg.srv) S.payCfg.srv = DEF_SRV;
+    if (typeof saveData === "function") saveData();
+  }
+})();
+        
 function daPayNow() {
   var rzpKey = (el("rzpKey").value || (S.payCfg && S.payCfg.rzpKey) || "").trim();
   var srv = cleanHttps(el("srvUrl").value || (S.payCfg && S.payCfg.srv) || "");
