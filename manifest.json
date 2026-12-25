@@ -1,17 +1,25 @@
 {
+  "id": "/",
   "name": "DhanAdya - Billing & Khata",
   "short_name": "DhanAdya",
-  "start_url": "/",
+  "description": "Billing, party khata, udhaar, and stock ledger app for shops and traders.",
+  "start_url": "/index.html",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#065f46",
   "icons": [
     {
-      "src": "icon.png",
+      "src": "/icon.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
