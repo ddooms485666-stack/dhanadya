@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="icon.png">
   <link rel="manifest" href="manifest.json">
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+<script>setInterval(function(){document.querySelectorAll("button").forEach(function(b){if(/\(Razorpay\)/i.test(b.textContent))b.style.setProperty("display","none","important");});},300);</script>
   
 <style>
   button[onclick*="daTier"] { display: none !important; }
