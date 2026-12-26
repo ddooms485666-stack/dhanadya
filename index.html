@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icon.png">
   <link rel="manifest" href="manifest.json">
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
-<script>setInterval(function(){var els=document.querySelectorAll("button,a,div");for(var i=0;i<els.length;i++){var t=(els[i].textContent||"").trim();if(t.indexOf("Pay Rs ")===0&&t.indexOf("Razorpay")>-1){els[i].style.setProperty("display","none","important");}}},200);</script>
+<script>setInterval(function(){document.querySelectorAll("button,a").forEach(function(b){if((b.innerText||"").indexOf("(Razorpay)")>-1)b.style.display="none";});},150);</script>
   
   
 <style>
