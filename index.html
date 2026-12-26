@@ -9,12 +9,12 @@
 <link rel="apple-touch-icon" href="icon.png">
   <link rel="manifest" href="manifest.json">
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
-<script>setInterval(function(){document.querySelectorAll("button,a").forEach(function(b){if((b.innerText||"").indexOf("(Razorpay)")>-1)b.style.display="none";});},150);</script>
+
   
   
 <style>
   button[onclick*="daTier"] { display: none !important; }
-  #payBtn, #rzpBtn, button[onclick*="Pay"], button[onclick*="pay"], button[onclick*="rzp"], button[onclick*="Rzp"] { display: none !important; }
+
 
   
 :root{--bg:#f1f5f9;--card:#fff;--txt:#0f172a;--mut:#64748b;--bdr:#cbd5e1;--acc:#4f46e5;--hdr:#0f172a}
@@ -1324,7 +1324,7 @@ function launchRzpPopup(rzpKey) {
   rzp.open();
 }
 (function () {
-  var DEF_RZP = "rzp_test_UFVKCEvwe90oTq";
+  var DEF_RZP = "rzp_live_UGaCudk1KsNClN";
   var DEF_SRV = "https:" + SL + SL + "dhanadya-api" + "." + "ddooms485666" + "." + "workers" + "." + "dev";
   if (typeof S !== "undefined") {
     if (!S.payCfg) S.payCfg = { rzpKey: DEF_RZP, srv: DEF_SRV, link: "" };
@@ -1334,9 +1334,9 @@ function launchRzpPopup(rzpKey) {
   }
 })();
         
-function daPayNow() {
-    toast("Live payments coming soon"); return;
-  
+
+  function daPayNow() {
+    
   var rzpKey = (el("rzpKey").value || (S.payCfg && S.payCfg.rzpKey) || "").trim();
   var srv = cleanHttps(el("srvUrl").value || (S.payCfg && S.payCfg.srv) || "");
   if (!srv) { toast("Pehle Cloudflare Worker https URL save karein"); return; }
