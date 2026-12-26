@@ -1335,6 +1335,8 @@ function launchRzpPopup(rzpKey) {
 })();
         
 function daPayNow() {
+    toast("Live payments coming soon"); return;
+  
   var rzpKey = (el("rzpKey").value || (S.payCfg && S.payCfg.rzpKey) || "").trim();
   var srv = cleanHttps(el("srvUrl").value || (S.payCfg && S.payCfg.srv) || "");
   if (!srv) { toast("Pehle Cloudflare Worker https URL save karein"); return; }
